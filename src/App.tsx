@@ -13,7 +13,7 @@ import { Footer } from "./components/Footer";
 import { PropertyDetail } from "./components/PropertyDetail";
 import { PropertyListing } from "./components/PropertyListing";
 import { AgentLogin } from "./components/AgentLogin";
-import { AgentDashboard } from "./components/AgentDashboard";
+import AgentDashboard from "./components/AgentDashboard";
 import { SellerLogin } from "./components/SellerLogin";
 import { SellerDashboard } from "./components/seller-dashboard/SellerDashboard";
 import { AdminLogin } from "./components/AdminLogin";
@@ -46,7 +46,7 @@ export default function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/agent" element={<AgentLogin />} />
-            <Route path="/agent/dashboard" element={<AgentDashboard />} />
+            <Route path="/agent/dashboard/*" element={<AgentDashboard />} />
             <Route path="/seller" element={<SellerLogin />} />
             <Route path="/seller/dashboard/*" element={<SellerDashboard />} />
             <Route path="/admin" element={<AdminLogin />} />
