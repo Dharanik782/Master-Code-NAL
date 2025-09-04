@@ -241,7 +241,7 @@ const DocumentTracker: React.FC = () => {
           </div>
           <button 
             onClick={openUploadModal}
-            className="flex items-center space-x-2 px-4 py-2 bg-[#2B256D] text-white rounded-lg hover:bg-[#4A3F8C] transition-colors"
+            className="flex items-center space-x-2 px-4 py-2 bg-[#0056D2] text-white rounded-lg hover:bg-[#0042A3] transition-colors"
           >
             <Upload className="w-4 h-4" />
             <span>Upload Document</span>
@@ -418,7 +418,7 @@ const DocumentTracker: React.FC = () => {
                 <p className="text-gray-600 mb-4">or</p>
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2 bg-[#2B256D] text-white rounded-lg hover:bg-[#4A3F8C] transition-colors"
+                  className="px-4 py-2 bg-[#0056D2] text-white rounded-lg hover:bg-[#0042A3] transition-colors"
                 >
                   Browse Files
                 </button>
@@ -533,7 +533,7 @@ const DocumentTracker: React.FC = () => {
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
                     <div 
-                      className="bg-[#2B256D] h-2 rounded-full transition-all duration-300"
+                      className="bg-[#0056D2] h-2 rounded-full transition-all duration-300"
                       style={{ width: `${uploadProgress}%` }}
                     ></div>
                   </div>
@@ -553,7 +553,7 @@ const DocumentTracker: React.FC = () => {
               <button
                 onClick={handleUpload}
                 disabled={uploading || selectedFiles.length === 0 || !uploadForm.documentType || !uploadForm.propertyId}
-                className="flex items-center space-x-2 px-4 py-2 bg-[#2B256D] text-white rounded-lg hover:bg-[#4A3F8C] transition-colors disabled:opacity-50"
+                className="flex items-center space-x-2 px-4 py-2 bg-[#0056D2] text-white rounded-lg hover:bg-[#0042A3] transition-colors disabled:opacity-50"
               >
                 {uploading ? (
                   <>

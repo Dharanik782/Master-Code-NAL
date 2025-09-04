@@ -278,7 +278,7 @@ const DigitalVault: React.FC = () => {
             </button>
             <button
               onClick={() => setShowUploadModal(true)}
-              className="flex items-center space-x-2 px-4 py-2 bg-[#2B256D] text-white rounded-lg hover:bg-[#4A3F8C] transition-colors"
+              className="flex items-center space-x-2 px-4 py-2 bg-[#0056D2] text-white rounded-lg hover:bg-[#0042A3] transition-colors"
             >
               <Upload className="w-4 h-4" />
               <span>Upload Document</span>

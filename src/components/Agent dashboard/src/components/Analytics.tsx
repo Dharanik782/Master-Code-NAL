@@ -1001,7 +1001,7 @@ const Analytics: React.FC<AnalyticsProps> = () => {
       <div className="bg-white rounded-xl shadow-sm p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <BarChart3 className="w-8 h-8 text-[#2B256D]" />
+            <BarChart3 className="w-8 h-8 text-[#0056D2]" />
             <div>
               <h2 className="text-2xl font-bold text-gray-900">Analytics & Reports</h2>
               <p className="text-gray-600">Comprehensive insights into your real estate performance</p>
@@ -1015,7 +1015,7 @@ const Analytics: React.FC<AnalyticsProps> = () => {
             <button 
               onClick={exportAllData}
               disabled={exporting}
-              className="flex items-center space-x-2 px-4 py-2 bg-[#2B256D] text-white rounded-lg hover:bg-[#4A3F8C] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center space-x-2 px-4 py-2 bg-[#0056D2] text-white rounded-lg hover:bg-[#0042A3] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {exporting ? (
                 <>
@@ -1095,7 +1095,7 @@ const Analytics: React.FC<AnalyticsProps> = () => {
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2">
                         <div 
-                          className="bg-[#2B256D] h-2 rounded-full transition-all duration-300"
+                          className="bg-[#0056D2] h-2 rounded-full transition-all duration-300"
                           style={{ width: `${exportProgress}%` }}
                         ></div>
                       </div>

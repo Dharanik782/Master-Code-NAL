@@ -5,6 +5,7 @@ import { usePropertyContext } from '../context/PropertyContext';
 
 const Dashboard: React.FC = () => {
   const { properties } = usePropertyContext();
+  const [showVisitModal, setShowVisitModal] = useState(false);
   const [collapsedSections, setCollapsedSections] = useState({
     stats: false,
     properties: false,
@@ -26,37 +27,23 @@ const Dashboard: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Welcome Header */}
-      <div className="bg-gradient-to-r from-[#2B256D] to-[#4A3F8C] rounded-xl shadow-lg p-6 text-white">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <div className="flex items-center space-x-3">
-            <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
-              <span className="text-2xl">👋</span>
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold">Welcome back, Suresh!</h1>
-              <p className="text-white/80">Here's what's happening with your properties today</p>
-            </div>
+      {/* Welcome left, stat cards right */}
+      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div className="px-1">
+          <h1 className="text-2xl font-bold text-gray-900">Welcome back, Suresh!</h1>
+          <p className="text-sm text-gray-600">Here's what's happening with your properties today.</p>
+        </div>
+        <div className="flex gap-4 px-1">
+          <div className="rounded-2xl px-4 py-3 bg-white border border-gray-200 text-center shadow-sm min-w-[160px]">
+            <div className="text-2xl font-bold text-gray-900">₹ 5,000</div>
+            <div className="text-sm text-gray-700">Total Earnings</div>
           </div>
-          
-          <div className="flex flex-col sm:flex-row gap-6">
-            {/* Total Earnings */}
-            <div className="bg-gradient-to-r from-green-500 to-green-600 rounded-lg p-4 text-center min-w-[140px]">
-              <div className="flex items-center justify-center space-x-2 mb-2">
-                <span className="text-3xl font-bold text-white">₹</span>
-                <span className="text-3xl font-bold text-white">5,000</span>
-              </div>
-              <p className="text-white/90 font-medium">Total Earnings</p>
+          <div className="rounded-2xl px-4 py-3 bg-white border border-gray-200 text-center shadow-sm min-w-[160px]">
+            <div className="flex items-center justify-center gap-2 mb-1">
+              <Home className="w-5 h-5 text-[#2B256D]" />
+              <span className="text-2xl font-bold text-gray-900">{properties.length}</span>
             </div>
-            
-            {/* Properties Count */}
-            <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-4 text-center min-w-[140px]">
-              <div className="flex items-center justify-center space-x-2 mb-2">
-                <Home className="w-6 h-6 text-white" />
-                <span className="text-3xl font-bold text-white">{properties.length}</span>
-              </div>
-              <p className="text-white/90 font-medium">Properties</p>
-            </div>
+            <div className="text-sm text-gray-700">Total Properties</div>
           </div>
         </div>
       </div>
@@ -67,7 +54,7 @@ const Dashboard: React.FC = () => {
           <h2 className="text-xl font-semibold text-gray-900">Performance Statistics</h2>
           <button
             onClick={() => toggleSection('stats')}
-            className="flex items-center space-x-2 text-[#2B256D] hover:text-[#4A3F8C] transition-colors"
+            className="flex items-center space-x-2 text-[#0056D2] hover:text-[#0042A3] transition-colors"
           >
             {collapsedSections.stats ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             <span className="text-sm font-medium">
@@ -136,6 +123,8 @@ const Dashboard: React.FC = () => {
       <div className="bg-white rounded-xl shadow-sm p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-semibold text-gray-900">Recent Properties</h2>
+          <div className="ml-auto flex items-center gap-3">
+            <button className="px-4 py-2 rounded-2xl bg-[#2B256D] text-white hover:bg-[#4A3F8C]">Add Property</button>
           <button
             onClick={() => toggleSection('properties')}
             className="flex items-center space-x-2 text-[#2B256D] hover:text-[#4A3F8C] transition-colors"
@@ -145,6 +134,7 @@ const Dashboard: React.FC = () => {
               {collapsedSections.properties ? 'Expand' : 'Collapse'}
             </span>
           </button>
+          </div>
         </div>
         {!collapsedSections.properties && (
           <div className="space-y-4">
@@ -162,7 +152,7 @@ const Dashboard: React.FC = () => {
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">
-                  <span className="text-lg font-semibold text-[#2B256D]">{property.price}</span>
+                  <span className="text-lg font-semibold text-[#0056D2]">{property.price}</span>
                   <span className={`px-3 py-1 rounded-full text-sm font-medium ${
                     property.status === 'Available' ? 'bg-green-100 text-green-800' :
                     property.status === 'Pending' ? 'bg-yellow-100 text-yellow-800' :
@@ -180,7 +170,8 @@ const Dashboard: React.FC = () => {
       {/* Quick Actions - Collapsible */}
       <div className="bg-white rounded-xl shadow-sm p-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-gray-900">Quick Actions</h2>
+          <h2 className="text-xl font-semibold text-gray-900">Site Visits</h2>
+          <button className="px-4 py-2 rounded-2xl bg-[#2B256D] text-white hover:bg-[#4A3F8C]" onClick={() => setShowVisitModal(true)}>Schedule Visit</button>
           <button
             onClick={() => toggleSection('quickActions')}
             className="flex items-center space-x-2 text-[#2B256D] hover:text-[#4A3F8C] transition-colors"
@@ -192,22 +183,47 @@ const Dashboard: React.FC = () => {
           </button>
         </div>
         {!collapsedSections.quickActions && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <button className="flex items-center space-x-3 p-4 bg-[#2B256D]/10 rounded-lg hover:bg-[#2B256D]/20 transition-colors">
-              <Building className="w-6 h-6 text-[#2B256D]" />
-              <span className="font-medium text-[#2B256D]">Add New Property</span>
-            </button>
-            <button className="flex items-center space-x-3 p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors">
-              <Calendar className="w-6 h-6 text-green-600" />
-              <span className="font-medium text-green-700">Schedule Visit</span>
-            </button>
-            <button className="flex items-center space-x-3 p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
-              <MessageCircle className="w-6 h-6 text-blue-600" />
-              <span className="font-medium text-blue-700">Send Message</span>
-            </button>
-          </div>
+          <div className="text-sm text-gray-600">View and schedule upcoming property visits.</div>
         )}
       </div>
+
+      {/* Schedule Visit Modal */}
+      {showVisitModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div className="bg-white rounded-xl shadow-lg w-full max-w-md p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-900">Schedule Visit</h3>
+              <button className="text-gray-500 hover:text-gray-700" onClick={() => setShowVisitModal(false)}>✕</button>
+            </div>
+            <div className="space-y-3">
+              <div>
+                <label className="block text-sm text-gray-700 mb-1">Client Name</label>
+                <input className="w-full border rounded px-3 py-2" placeholder="Enter client name" />
+              </div>
+              <div>
+                <label className="block text-sm text-gray-700 mb-1">Property</label>
+                <select className="w-full border rounded px-3 py-2">
+                  {properties.map(p => <option key={p.id}>{p.title}</option>)}
+                </select>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-sm text-gray-700 mb-1">Date</label>
+                  <input type="date" className="w-full border rounded px-3 py-2" />
+                </div>
+                <div>
+                  <label className="block text-sm text-gray-700 mb-1">Time</label>
+                  <input type="time" className="w-full border rounded px-3 py-2" />
+                </div>
+              </div>
+            </div>
+            <div className="mt-5 flex justify-end gap-3">
+              <button className="px-4 py-2 rounded-2xl bg-gray-100 text-gray-700 hover:bg-gray-200" onClick={() => setShowVisitModal(false)}>Cancel</button>
+              <button className="px-4 py-2 rounded-2xl bg-[#2B256D] text-white hover:bg-[#4A3F8C]" onClick={() => setShowVisitModal(false)}>Save</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Recent Activities - Collapsible */}
       <div className="bg-white rounded-xl shadow-sm p-6">

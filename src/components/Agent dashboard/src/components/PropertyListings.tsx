@@ -94,7 +94,7 @@ const PropertyListings: React.FC<PropertyListingsProps> = ({ onScheduleVisit }) 
           </div>
           <button
             onClick={handleAddProperty}
-            className="flex items-center space-x-2 px-4 py-2 bg-[#2B256D] text-white rounded-lg hover:bg-[#4A3F8C] transition-colors"
+            className="flex items-center space-x-2 px-4 py-2 bg-white text-black border border-[#0056D2] rounded-lg hover:bg-gray-50 transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Property</span>
@@ -207,7 +207,7 @@ const PropertyListings: React.FC<PropertyListingsProps> = ({ onScheduleVisit }) 
           {!searchTerm && statusFilter === 'All' && (
             <button
               onClick={handleAddProperty}
-              className="flex items-center space-x-2 px-4 py-2 bg-[#2B256D] text-white rounded-lg hover:bg-[#4A3F8C] transition-colors mx-auto"
+              className="flex items-center space-x-2 px-4 py-2 bg-white text-black border border-[#0056D2] rounded-lg hover:bg-gray-50 transition-colors mx-auto"
             >
               <Plus className="w-4 h-4" />
               <span>Add Property</span>
