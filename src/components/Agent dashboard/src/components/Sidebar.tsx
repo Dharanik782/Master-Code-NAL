@@ -28,8 +28,8 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed = false }) => {
   const currentLogo = logoCandidates[logoIdx];
 
   return (
-    <div className={`bg-white shadow-lg h-full overflow-y-hidden ${collapsed ? 'w-20 p-4' : 'w-64 p-6'}`}>
-      <div className="mb-8 flex items-center justify-start">
+    <div className={`bg-white shadow-lg h-screen sticky top-0 overflow-y-auto ${collapsed ? 'w-20 px-2 py-4' : 'w-64 px-4 py-6'}`}>
+      <div className="mb-6 flex items-center justify-start">
         {!logoError ? (
           <img
             src={currentLogo}
@@ -43,9 +43,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed = false }) => {
               }
             }}
           />
-        ) : (
-          <div className={`${collapsed ? 'w-12 h-12' : 'w-16 h-16'} rounded-md bg-[#2B256D] text-white flex items-center justify-center font-bold`}>NAL</div>
-        )}
+        ) : null}
       </div>
 
       <nav className="space-y-2">
@@ -69,7 +67,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed = false }) => {
         })}
       </nav>
 
-      <div className="mt-8 pt-6 border-t border-gray-200">
+      <div className="mt-6 pt-4 border-t border-gray-200">
         {!collapsed ? (
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-[#2B256D] rounded-full flex items-center justify-center">

@@ -264,21 +264,21 @@ const DigitalVault: React.FC = () => {
     <div className="space-y-6">
       {/* Header */}
       <div className="bg-white rounded-xl shadow-sm p-6">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-gray-900">Digital Vault</h2>
             <p className="text-gray-600">Secure document storage and management system</p>
           </div>
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center gap-3">
             <button
               onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
-              className="px-3 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+              className="h-10 px-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
             >
               {viewMode === 'grid' ? 'List View' : 'Grid View'}
             </button>
             <button
               onClick={() => setShowUploadModal(true)}
-              className="flex items-center space-x-2 px-4 py-2 bg-[#0056D2] text-white rounded-lg hover:bg-[#0042A3] transition-colors"
+              className="inline-flex items-center gap-2 h-10 px-4 bg-[#0056D2] text-white rounded-2xl hover:bg-[#0042A3] transition-colors"
             >
               <Upload className="w-4 h-4" />
               <span>Upload Document</span>

@@ -46,14 +46,14 @@ const Clients: React.FC = () => {
         <p className="text-gray-600 mb-6 text-base">Maintain details of property owners.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {mockClients.map(client => (
-            <div key={client.id} className="border border-[#0056D2] rounded-xl p-4 bg-[#0056D2] text-black">
+            <div key={client.id} className="border border-gray-200 rounded-xl p-4 bg-white text-gray-900">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="font-semibold text-black">{client.name}</p>
                   <p className="text-sm text-black/80">{client.email}</p>
                   <p className="text-sm text-black/80">{client.phone}</p>
                 </div>
-                <div className="text-[12px] font-medium rounded-full px-3 py-1 text-white bg-[#0056D2] shadow-sm">{clientPropertyCounts[client.id]} properties</div>
+                <div className="text-[12px] font-semibold rounded-full px-3 py-1 text-white bg-[#0056D2] shadow-sm">{clientPropertyCounts[client.id]} properties</div>
               </div>
             </div>
           ))}
@@ -66,22 +66,33 @@ const Clients: React.FC = () => {
         </div>
         <p className="text-gray-600 mb-6 text-base">See which property belongs to which client.</p>
         <div className="overflow-x-auto">
-          <table className="min-w-full text-sm table-fixed">
-            <thead>
+          <table className="min-w-full text-sm table-auto border-collapse">
+            <colgroup>
+              <col style={{ width: '60%' }} />
+              <col style={{ width: '25%' }} />
+              <col style={{ width: '15%' }} />
+            </colgroup>
+            <thead className="bg-gray-50">
               <tr className="text-left text-gray-700">
-                <th className="py-3 pr-4 font-semibold w-1/2">Property</th>
-                <th className="py-3 pr-4 font-semibold w-1/4">Client</th>
-                <th className="py-3 pr-4 font-semibold w-1/4">Status</th>
+                <th className="px-6 py-3 font-semibold w-1/2">Property</th>
+                <th className="px-6 py-3 font-semibold w-1/4">Client</th>
+                <th className="px-6 py-3 font-semibold w-1/4">Status</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-gray-200">
               {properties.map(p => {
                 const owner = mockClients.find(c => c.propertyIds.includes(p.id));
                 return (
-                  <tr key={p.id} className="border-t align-middle">
-                    <td className="py-3 pr-4">{p.title}</td>
-                    <td className="py-3 pr-4">{owner ? owner.name : '—'}</td>
-                    <td className="py-3 pr-4">{p.status}</td>
+                  <tr key={p.id} className="align-middle hover:bg-gray-50">
+                    <td className="px-6 py-3 whitespace-normal">{p.title}</td>
+                    <td className="px-6 py-3 whitespace-nowrap">{owner ? owner.name : '—'}</td>
+                    <td className="px-6 py-3 whitespace-nowrap">
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                        p.status === 'Available' ? 'bg-green-100 text-green-800' :
+                        p.status === 'Pending' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-gray-100 text-gray-800'
+                      }`}>{p.status}</span>
+                    </td>
                   </tr>
                 );
               })}
@@ -113,7 +124,7 @@ const Clients: React.FC = () => {
               </select>
               <div className="flex items-center">
                 <input ref={fileInputRef} type="file" onChange={onFileChange} className="hidden" />
-                <button type="button" onClick={triggerFile} className="px-3 py-2 rounded text-white bg-gradient-to-b from-[#00BFA6] to-[#0056D2] shadow-sm hover:opacity-90">Choose File</button>
+                <button type="button" onClick={triggerFile} className="px-3 py-2 rounded text-white bg-[#0056D2] hover:bg-[#0042A3] shadow-sm">Choose File</button>
                 <span className="ml-3 text-sm text-gray-700 truncate">{selectedFileName || 'No file chosen'}</span>
               </div>
             </div>

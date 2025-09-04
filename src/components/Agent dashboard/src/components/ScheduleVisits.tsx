@@ -56,11 +56,11 @@ const ScheduleVisits: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-xl shadow-sm p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div className="flex items-center justify-between gap-4 mb-6">
           <h2 className="text-2xl font-bold text-gray-900">Schedule Visits</h2>
           <button
             onClick={() => setShowAddForm(true)}
-            className="flex items-center px-4 py-2 bg-[#2B256D] text-white rounded-lg hover:bg-[#4A3F8C] focus:ring-2 focus:ring-[#2B256D] focus:ring-offset-2 transition-colors"
+            className="flex items-center px-4 py-2 bg-[#0056D2] text-white rounded-2xl hover:bg-[#0042A3] focus:ring-2 focus:ring-[#0056D2] focus:ring-offset-2 transition-colors"
           >
             <Plus className="w-4 h-4 mr-2" />
             Schedule New Visit
@@ -69,9 +69,9 @@ const ScheduleVisits: React.FC = () => {
 
         {/* Add Visit Modal */}
         {showAddForm && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Schedule New Visit</h3>
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Schedule New Visit</h3>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Property</label>
@@ -79,7 +79,7 @@ const ScheduleVisits: React.FC = () => {
                     type="text"
                     value={newVisit.propertyTitle}
                     onChange={(e) => setNewVisit(prev => ({ ...prev, propertyTitle: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2B256D] focus:border-[#2B256D]"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0056D2] focus:border-[#0056D2]"
                     placeholder="Enter property title"
                     required
                   />
@@ -91,7 +91,7 @@ const ScheduleVisits: React.FC = () => {
                     type="text"
                     value={newVisit.clientName}
                     onChange={(e) => setNewVisit(prev => ({ ...prev, clientName: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2B256D] focus:border-[#2B256D]"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0056D2] focus:border-[#0056D2]"
                     placeholder="Enter client name"
                     required
                   />
@@ -103,7 +103,7 @@ const ScheduleVisits: React.FC = () => {
                     type="tel"
                     value={newVisit.clientPhone}
                     onChange={(e) => setNewVisit(prev => ({ ...prev, clientPhone: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2B256D] focus:border-[#2B256D]"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0056D2] focus:border-[#0056D2]"
                     placeholder="+91 98765 43210"
                     required
                   />
@@ -116,7 +116,7 @@ const ScheduleVisits: React.FC = () => {
                       type="date"
                       value={newVisit.date}
                       onChange={(e) => setNewVisit(prev => ({ ...prev, date: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2B256D] focus:border-[#2B256D]"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0056D2] focus:border-[#0056D2]"
                       required
                     />
                   </div>
@@ -127,7 +127,7 @@ const ScheduleVisits: React.FC = () => {
                       type="time"
                       value={newVisit.time}
                       onChange={(e) => setNewVisit(prev => ({ ...prev, time: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2B256D] focus:border-[#2B256D]"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0056D2] focus:border-[#0056D2]"
                       required
                     />
                   </div>
@@ -138,7 +138,7 @@ const ScheduleVisits: React.FC = () => {
                   <select
                     value={newVisit.type}
                     onChange={(e) => setNewVisit(prev => ({ ...prev, type: e.target.value as 'buyer' | 'seller' }))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2B256D] focus:border-[#2B256D]"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0056D2] focus:border-[#0056D2]"
                   >
                     <option value="buyer">Buyer</option>
                     <option value="seller">Seller</option>
@@ -148,14 +148,14 @@ const ScheduleVisits: React.FC = () => {
                 <div className="flex gap-3 pt-4">
                   <button
                     type="submit"
-                    className="flex-1 bg-[#2B256D] text-white py-2 px-4 rounded-lg hover:bg-[#4A3F8C] focus:ring-2 focus:ring-[#2B256D] focus:ring-offset-2 transition-colors"
+                    className="flex-1 bg-[#0056D2] text-white py-2 px-4 rounded-2xl hover:bg-[#0042A3] focus:ring-2 focus:ring-[#0056D2] focus:ring-offset-2 transition-colors"
                   >
                     Schedule Visit
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowAddForm(false)}
-                    className="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors"
+                    className="flex-1 bg-gray-100 text-gray-800 py-2 px-4 rounded-2xl hover:bg-gray-200 focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 transition-colors"
                   >
                     Cancel
                   </button>

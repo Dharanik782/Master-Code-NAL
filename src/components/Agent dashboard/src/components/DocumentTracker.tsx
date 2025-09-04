@@ -234,14 +234,14 @@ const DocumentTracker: React.FC = () => {
     <div className="space-y-6">
       {/* Header */}
       <div className="bg-white rounded-xl shadow-sm p-6">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-gray-900">Document Tracker</h2>
             <p className="text-gray-600">Track and manage property documents</p>
           </div>
           <button 
             onClick={openUploadModal}
-            className="flex items-center space-x-2 px-4 py-2 bg-[#0056D2] text-white rounded-lg hover:bg-[#0042A3] transition-colors"
+            className="inline-flex items-center gap-2 h-10 px-4 bg-[#0056D2] text-white rounded-2xl hover:bg-[#0042A3] transition-colors"
           >
             <Upload className="w-4 h-4" />
             <span>Upload Document</span>
@@ -251,32 +251,32 @@ const DocumentTracker: React.FC = () => {
 
       {/* Filters */}
       <div className="bg-white rounded-xl shadow-sm p-6">
-        <div className="flex flex-col lg:flex-row gap-4">
-          <div className="flex items-center space-x-2">
-            <Filter className="w-5 h-5 text-gray-400" />
-            <select
-              value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2B256D] focus:border-[#2B256D] transition-colors"
-            >
-              <option value="All">All Status</option>
-              <option value="Pending">Pending</option>
-              <option value="Approved">Approved</option>
-              <option value="Rejected">Rejected</option>
-            </select>
-          </div>
-          <div className="flex items-center space-x-2">
+        <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-2">
             <Filter className="w-5 h-5 text-gray-400" />
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2B256D] focus:border-[#2B256D] transition-colors"
+              className="h-10 px-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0056D2] focus:border-[#0056D2] transition-colors"
             >
               <option value="All">All Types</option>
               <option value="Legal Document">Legal Document</option>
               <option value="Construction Document">Construction Document</option>
               <option value="Financial Document">Financial Document</option>
               <option value="Property Document">Property Document</option>
+            </select>
+          </div>
+          <div className="flex items-center gap-2">
+            <Filter className="w-5 h-5 text-gray-400" />
+            <select
+              value={filterStatus}
+              onChange={(e) => setFilterStatus(e.target.value)}
+              className="h-10 px-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0056D2] focus:border-[#0056D2] transition-colors"
+            >
+              <option value="All">All Status</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
             </select>
           </div>
         </div>
@@ -401,24 +401,11 @@ const DocumentTracker: React.FC = () => {
 
             {/* Modal Content */}
             <div className="p-6 space-y-6">
-              {/* File Upload Area */}
-              <div
-                className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
-                  dragActive ? 'border-[#2B256D] bg-[#2B256D] bg-opacity-5' : 'border-gray-300'
-                }`}
-                onDragEnter={handleDrag}
-                onDragLeave={handleDrag}
-                onDragOver={handleDrag}
-                onDrop={handleDrop}
-              >
-                <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                <p className="text-lg font-medium text-gray-900 mb-2">
-                  {dragActive ? 'Drop files here' : 'Drag and drop files here'}
-                </p>
-                <p className="text-gray-600 mb-4">or</p>
+              {/* Top Browse */}
+              <div className="text-center">
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2 bg-[#0056D2] text-white rounded-lg hover:bg-[#0042A3] transition-colors"
+                  className="px-5 py-2 bg-[#0056D2] text-white rounded-lg hover:bg-[#0042A3] transition-colors"
                 >
                   Browse Files
                 </button>
@@ -430,6 +417,22 @@ const DocumentTracker: React.FC = () => {
                   className="hidden"
                   accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt"
                 />
+              </div>
+              <p className="text-center text-sm text-gray-500 -mt-3">or</p>
+              {/* File Upload Area */}
+              <div
+                className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+                  dragActive ? 'border-[#2B256D] bg-[#2B256D] bg-opacity-5' : 'border-gray-300'
+                }`}
+                onDragEnter={handleDrag}
+                onDragLeave={handleDrag}
+                onDragOver={handleDrag}
+                onDrop={handleDrop}
+              >
+                <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                <p className="text-lg font-medium text-gray-900">
+                  {dragActive ? 'Drop files here' : 'Drag and drop files here'}
+                </p>
                 <p className="text-sm text-gray-500 mt-2">
                   Supported formats: PDF, DOC, DOCX, JPG, PNG, TXT (Max 10MB per file)
                 </p>

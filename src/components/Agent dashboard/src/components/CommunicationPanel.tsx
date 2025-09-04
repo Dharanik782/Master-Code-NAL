@@ -7,21 +7,38 @@ const CommunicationPanel: React.FC = () => {
   const [newMessage, setNewMessage] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Group messages by client
-  const messagesByClient = mockMessages.reduce((acc, message) => {
-    if (!acc[message.clientName]) {
-      acc[message.clientName] = [];
-    }
-    acc[message.clientName].push(message);
-    return acc;
-  }, {} as Record<string, typeof mockMessages>);
+  // Normalize mockMessages to the structure this component expects
+  const normalized = mockMessages.map((m: any) => {
+    const clientName = (m.clientName || m.sender || '').toString().trim() || 'Unknown';
+    const message = (m.message || m.content || m.subject || '').toString();
+    const timestamp = m.timestamp || new Date().toISOString();
+    const isAgent = (m.sender || '').toString().trim() === 'Suresh';
+    const read = typeof m.isRead === 'boolean' ? m.isRead : true;
+    return {
+      id: m.id || `${clientName}-${timestamp}`,
+      clientName,
+      message,
+      timestamp,
+      isAgent,
+      read,
+    };
+  });
 
-  const clientList = Object.keys(messagesByClient);
+  // Group messages by client
+  const messagesByClient = normalized.reduce((acc, message) => {
+    if (!acc[message.clientName]) {
+      acc[message.clientName] = [] as typeof normalized;
+    }
+    (acc[message.clientName] as typeof normalized).push(message);
+    return acc;
+  }, {} as Record<string, typeof normalized>);
+
+  const clientList = Object.keys(messagesByClient).filter(Boolean);
   const filteredClients = clientList.filter(client =>
     client.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const currentMessages = messagesByClient[selectedClient] || [];
+  const currentMessages = (messagesByClient[selectedClient?.trim?.() || selectedClient] as typeof normalized) || [];
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,22 +58,21 @@ const CommunicationPanel: React.FC = () => {
       <div className="w-1/3 border-r border-gray-200 flex flex-col">
         <div className="p-4 border-b border-gray-200">
           <h2 className="text-xl font-bold text-gray-900 mb-4">Messages</h2>
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
+          <div>
             <input
               type="text"
               placeholder="Search clients..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
             />
           </div>
         </div>
         
         <div className="flex-1 overflow-y-auto">
           {filteredClients.map((clientName) => {
-            const lastMessage = messagesByClient[clientName][messagesByClient[clientName].length - 1];
-            const unreadCount = messagesByClient[clientName].filter(msg => !msg.read && !msg.isAgent).length;
+            const lastMessage = (messagesByClient[clientName] as typeof normalized)[(messagesByClient[clientName] as typeof normalized).length - 1];
+            const unreadCount = (messagesByClient[clientName] as typeof normalized).filter(msg => !msg.read && !msg.isAgent).length;
             
             return (
               <div
@@ -67,16 +83,9 @@ const CommunicationPanel: React.FC = () => {
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center mr-3">
-                      <User className="w-5 h-5 text-gray-600" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-gray-900 text-sm">{clientName}</h3>
-                      <p className="text-xs text-gray-500">
-                        Property: {lastMessage.propertyId}
-                      </p>
-                    </div>
+                  <div>
+                    <h3 className="font-medium text-gray-900 text-sm">{clientName}</h3>
+                    <p className="text-xs text-gray-500 truncate max-w-[200px]">{lastMessage.message}</p>
                   </div>
                   {unreadCount > 0 && (
                     <span className="bg-blue-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
@@ -103,45 +112,22 @@ const CommunicationPanel: React.FC = () => {
             {/* Chat Header */}
             <div className="p-4 border-b border-gray-200 bg-gray-50">
               <div className="flex items-center justify-between">
-                <div className="flex items-center">
-                  <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center mr-3">
-                    <User className="w-5 h-5 text-gray-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium text-gray-900">{selectedClient}</h3>
-                    <p className="text-sm text-gray-500">Online</p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <button className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-200 rounded-full">
-                    <Phone className="w-5 h-5" />
-                  </button>
+                <div>
+                  <h3 className="font-medium text-gray-900">{selectedClient}</h3>
+                  <p className="text-sm text-gray-500">Online</p>
                 </div>
               </div>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3">
               {currentMessages.map((message) => (
-                <div
-                  key={message.id}
-                  className={`flex ${message.isAgent ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div
-                    className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
-                      message.isAgent
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-gray-200 text-gray-900'
-                    }`}
-                  >
-                    <p className="text-sm">{message.message}</p>
-                    <p
-                      className={`text-xs mt-1 ${
-                        message.isAgent ? 'text-blue-100' : 'text-gray-500'
-                      }`}
-                    >
-                      {formatTime(message.timestamp)}
-                    </p>
+                <div key={message.id} className={`flex ${message.isAgent ? 'justify-end' : 'justify-start'}`}>
+                  <div className={`max-w-xl px-4 py-2 rounded-lg shadow-sm ${message.isAgent ? 'bg-blue-50 text-gray-900 border border-blue-200' : 'bg-white text-gray-900 border border-gray-200'}`}>
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="text-sm leading-5">{message.message}</div>
+                      <div className="text-xs text-gray-500 whitespace-nowrap">{formatTime(message.timestamp)}</div>
+                    </div>
                   </div>
                 </div>
               ))}

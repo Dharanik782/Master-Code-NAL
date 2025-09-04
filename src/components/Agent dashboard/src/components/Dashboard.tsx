@@ -27,23 +27,23 @@ const Dashboard: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Welcome left, stat cards right */}
-      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
-        <div className="px-1">
-          <h1 className="text-2xl font-bold text-gray-900">Welcome back, Suresh!</h1>
-          <p className="text-sm text-gray-600">Here's what's happening with your properties today.</p>
+      {/* Welcome banner with right-aligned stat cards */}
+      <div className="rounded-xl shadow-sm p-6 md:p-7 lg:p-8 bg-gradient-to-r from-[#2B256D] to-[#4A3F8C] text-white flex items-center justify-between min-h-[120px]">
+        <div className="pr-4">
+          <h1 className="text-2xl font-bold text-white drop-shadow-sm">Welcome back, Suresh!</h1>
+          <p className="text-white/90 drop-shadow-sm">Here's what's happening with your properties today</p>
         </div>
-        <div className="flex gap-4 px-1">
-          <div className="rounded-2xl px-4 py-3 bg-white border border-gray-200 text-center shadow-sm min-w-[160px]">
-            <div className="text-2xl font-bold text-gray-900">₹ 5,000</div>
-            <div className="text-sm text-gray-700">Total Earnings</div>
+        <div className="flex items-stretch gap-4 ml-4">
+          <div className="rounded-xl px-5 py-4 bg-white text-center min-w-[170px] flex flex-col items-center justify-center shadow-sm">
+            <div className="text-3xl font-extrabold text-gray-900">₹ 5,000</div>
+            <div className="text-sm font-medium text-gray-700">Total Earnings</div>
           </div>
-          <div className="rounded-2xl px-4 py-3 bg-white border border-gray-200 text-center shadow-sm min-w-[160px]">
-            <div className="flex items-center justify-center gap-2 mb-1">
-              <Home className="w-5 h-5 text-[#2B256D]" />
-              <span className="text-2xl font-bold text-gray-900">{properties.length}</span>
+          <div className="rounded-xl px-5 py-4 bg-white text-center min-w-[170px] flex flex-col items-center justify-center shadow-sm">
+            <div className="flex items-center justify-center gap-2">
+              <Home className="w-6 h-6 text-[#0056D2]" />
+              <span className="text-3xl font-extrabold text-gray-900">{properties.length}</span>
             </div>
-            <div className="text-sm text-gray-700">Total Properties</div>
+            <div className="text-sm font-medium text-gray-700">Properties</div>
           </div>
         </div>
       </div>
@@ -167,24 +167,16 @@ const Dashboard: React.FC = () => {
         )}
       </div>
 
-      {/* Quick Actions - Collapsible */}
+      {/* Quick Actions */}
       <div className="bg-white rounded-xl shadow-sm p-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-gray-900">Site Visits</h2>
-          <button className="px-4 py-2 rounded-2xl bg-[#2B256D] text-white hover:bg-[#4A3F8C]" onClick={() => setShowVisitModal(true)}>Schedule Visit</button>
-          <button
-            onClick={() => toggleSection('quickActions')}
-            className="flex items-center space-x-2 text-[#2B256D] hover:text-[#4A3F8C] transition-colors"
-          >
-            {collapsedSections.quickActions ? <ChevronRight className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-            <span className="text-sm font-medium">
-              {collapsedSections.quickActions ? 'Expand' : 'Collapse'}
-            </span>
-          </button>
+          <h2 className="text-xl font-semibold text-gray-900">Quick Actions</h2>
+          <div className="flex items-center gap-3">
+            <button className="px-4 py-2 rounded-2xl bg-[#0056D2] text-white hover:bg-[#0042A3]">Add New Property</button>
+            <button className="px-4 py-2 rounded-2xl bg-[#0056D2] text-white hover:bg-[#0042A3]" onClick={() => setShowVisitModal(true)}>Schedule Visit</button>
+            <button className="px-4 py-2 rounded-2xl bg-[#0056D2] text-white hover:bg-[#0042A3]">Send Message</button>
+          </div>
         </div>
-        {!collapsedSections.quickActions && (
-          <div className="text-sm text-gray-600">View and schedule upcoming property visits.</div>
-        )}
       </div>
 
       {/* Schedule Visit Modal */}

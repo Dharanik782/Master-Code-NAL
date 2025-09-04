@@ -38,18 +38,19 @@ const CommissionSummary: React.FC = () => {
     <div className="space-y-6">
       {/* Header */}
       <div className="bg-white rounded-xl shadow-sm p-6">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-gray-900">Commission Summary</h2>
             <p className="text-gray-600">Track your earnings and commission status</p>
           </div>
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-2">
+            <label className="text-sm text-gray-700">All Status</label>
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2B256D] focus:border-[#2B256D] transition-colors"
+              className="h-10 px-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0056D2] focus:border-[#0056D2]"
             >
-              <option value="All">All Status</option>
+              <option value="All">All</option>
               <option value="Paid">Paid</option>
               <option value="Pending">Pending</option>
             </select>
